@@ -88,6 +88,22 @@
   .chips{display:flex; gap:6px; flex-wrap:wrap; margin-block-start:8px}
   .chips button{border:1px solid var(--line); background:#fff; color:var(--muted); border-radius:999px; padding:4px 10px; font-size:12px; cursor:pointer}
   .chips button.on{border-color:var(--teal); color:var(--teal); background:#eff6f5}
+  .fab{position:fixed; inset-inline-end:14px; bottom:calc(74px + env(safe-area-inset-bottom)); z-index:35; background:var(--teal); color:#fff; border:0; border-radius:999px; padding:12px 16px; font-size:14px; display:flex; align-items:center; gap:7px; box-shadow:0 6px 18px rgba(15,43,42,.28); cursor:pointer}
+  .fab svg{width:18px;height:18px}
+  .chat{display:grid; gap:10px; margin-block-end:12px}
+  .msg{max-width:86%; padding:10px 13px; border-radius:14px; font-size:14.5px; line-height:1.65; white-space:pre-wrap}
+  .msg.me{margin-inline-start:auto; background:var(--teal); color:#fff; border-end-end-radius:4px}
+  .msg.ai{background:#fff; border:1px solid var(--line-soft); color:var(--ink); border-start-start-radius:4px}
+  .msg.sys{max-width:100%; background:#fdf5ec; border:1px solid #ecd6bd; color:#6b4a1e; font-size:13px}
+  .chatbar{display:flex; gap:8px; align-items:flex-end}
+  .chatbar textarea:focus,.field input:focus,.field select:focus,.field textarea:focus,.svc input:focus{outline:none; border-color:var(--teal)}
+  .chatbar textarea{flex:1; min-height:46px; max-height:120px; padding:11px 12px; border:1px solid var(--line); border-radius:12px; background:#fff; color:var(--ink); resize:none}
+  .chatbar button{flex:none; width:46px; height:46px; border-radius:12px; border:1px solid var(--teal); background:var(--teal); color:#fff; font-size:16px; cursor:pointer}
+  .chatbar button:disabled{opacity:.5}
+  .typing{color:var(--muted); font-size:13px; padding-inline:4px}
+  .svc{display:grid; grid-template-columns:1fr 96px 30px; gap:6px; align-items:center; margin-block-end:6px}
+  .svc input{width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:9px; background:#fff; color:var(--ink); font-size:14px}
+  .svc button{border:1px solid var(--line); background:#fff; border-radius:9px; color:var(--bad); cursor:pointer; height:34px}
   @media (min-width:700px){ .stat{grid-template-columns:repeat(4,1fr)} }
 </style>
 </head>
@@ -108,7 +124,7 @@ newPatient:'مريض جديد',newAppt:'موعد جديد',newVisit:'زيارة 
 noAccounts:'لا حسابات',noAccountsSub:'الحسابات تُبنى من الزيارات والدفعات.',
 totalAgreed:'إجمالي المتفق',totalPaid:'إجمالي المدفوع',totalRemaining:'إجمالي المتبقي',history:'سجل الزيارات',details:'التفاصيل',all:'الكل',today:'اليوم',dayView:'عرض اليوم',name:'الاسم',
 setPin:'اختر رمزاً من ٦ أرقام',pin:'الرمز',enter:'دخول',wrong:'الرمز غير صحيح',confirmDelete:'تأكيد الحذف؟',saved:'تم الحفظ',required:'اكتب الاسم أولاً',egp:'ج.م',lang:'English',
-fileNotImage:'الملف ليس صورة',demoSaved:'تم تعبئة بيانات تجريبية',demoCleared:'تم مسح البيانات التجريبية',demoOnNow:'وضع العرض التجريبي شغّال'},
+fileNotImage:'الملف ليس صورة',demoSaved:'تم تعبئة بيانات تجريبية',demoCleared:'تم مسح البيانات التجريبية',demoOnNow:'وضع العرض التجريبي شغّال',ask:'اسأل العيادة',askTitle:'مساعد العيادة',askHint:'اسأل عن المواعيد المتاحة، الأسعار، العنوان، أو احجز موعداً.',send:'إرسال',thinking:'يكتب…',aiOff:'المساعد الذكي غير مفعّل بعد على هذا الجهاز. تقدر تتصل بالعيادة مباشرة.',callClinic:'اتصل بالعيادة',aiErr:'مش قادر أوصل للمساعد دلوقتي. جرّب تاني أو اتصل بالعيادة.',aiIntro:'أهلاً بيك. أقدر أساعدك في المواعيد المتاحة، أسعار الخدمات، عنوان العيادة، وإني أحجزلك موعد. مش بقدر أدي نصيحة طبية أو تشخيص.',booked:'تم حجز الموعد',bookFail:'مش قادر أحجز الموعد ده، جرّب ميعاد تاني أو اتصل بالعيادة.',hours:'ساعات العمل',openTime:'من',closeTime:'إلى',daysOff:'أيام الإجازة',services:'الخدمات والأسعار',svcName:'الخدمة',svcPrice:'السعر',addSvc:'إضافة خدمة',typeHere:'اكتب سؤالك…',aiNote:'المساعد بيرد من بيانات العيادة بس. لو مش عارف يقول مش عارف ويطلّع رقم العيادة.',aiAdvice:'مش بقدر أدي نصيحة طبية أو تشخيص — ده حجز وتنظيم مواعيد بس.',bookAsk:'عايز أحجزلك؟ اكتب اليوم والساعة اللي يناسبوك.'},
 en:{app:'Clinic Book',sub:'Patients · Appointments · Accounts',dash:'Home',appts:'Appointments',patients:'Patients',follow:'Follow-ups',accounts:'Accounts',settings:'Settings',
 todayAppts:'Today appointments',week7:'Next 7 days',unpaid:'Unpaid balances',followWeek:'Follow-ups this week',none:'Nothing',add:'Add',save:'Save',cancel:'Cancel',delete:'Delete',edit:'Edit',search:'Search',
 patient:'Patient',phone:'Phone',age:'Age',notes:'Notes',time:'Time',reason:'Reason',status:'Status',
@@ -122,7 +138,7 @@ newPatient:'New patient',newAppt:'New appointment',newVisit:'New visit',noPatien
 noAccounts:'No accounts',noAccountsSub:'Accounts build up from visits and payments.',
 totalAgreed:'Total agreed',totalPaid:'Total paid',totalRemaining:'Total remaining',history:'Visit history',details:'Details',all:'All',today:'Today',dayView:'Day view',name:'Name',
 setPin:'Choose a 6-digit code',pin:'Code',enter:'Open',wrong:'Wrong code',confirmDelete:'Delete this?',saved:'Saved',required:'Enter a name first',egp:'EGP',lang:'العربية',
-fileNotImage:'That file is not an image',demoSaved:'Sample data filled',demoCleared:'Sample data cleared',demoOnNow:'Demo mode is on'}};
+fileNotImage:'That file is not an image',demoSaved:'Sample data filled',demoCleared:'Sample data cleared',demoOnNow:'Demo mode is on',ask:'Ask the clinic',askTitle:'Clinic assistant',askHint:'Ask about free slots, prices, the address, or book an appointment.',send:'Send',thinking:'Typing…',aiOff:'The assistant is not activated on this device yet. You can call the clinic directly.',callClinic:'Call the clinic',aiErr:'I could not reach the assistant. Try again, or call the clinic.',aiIntro:'Hello. I can help with free slots, service prices, the clinic address, and booking an appointment. I cannot give medical advice or a diagnosis.',booked:'Appointment booked',bookFail:'I could not book that slot. Try another time, or call the clinic.',hours:'Working hours',openTime:'From',closeTime:'To',daysOff:'Days off',services:'Services and prices',svcName:'Service',svcPrice:'Price',addSvc:'Add service',typeHere:'Type your question…',aiNote:'The assistant answers from this clinic data only. If it does not know, it says so and gives the clinic phone.',aiAdvice:'I cannot give medical advice or a diagnosis — this is booking only.',bookAsk:'Shall I book it? Tell me the day and time that suit you.'}};
 const KEY='clinic_db_v1', PIN_KEY='clinic_pin_v1', LANG_KEY='clinic_lang_v1';
 const $=s=>document.querySelector(s);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -190,6 +206,7 @@ const ICON={
   cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
   users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 20c0-2.2-.7-3.9-2-5"/></svg>',
   bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13 6 9Z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>',
+  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/></svg>',
   cash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 10v4M18 10v4"/></svg>'
 };
 function shell(body,active){
@@ -201,11 +218,13 @@ function shell(body,active){
     '<div class="acts"><button id="langBtn">'+esc(t('lang'))+'</button><button id="setBtn" title="'+esc(t('settings'))+'">⚙</button></div>'+
   '</div></header>'+
   '<main class="app">'+(db.demo?'<div class="banner"><b>'+esc(t('demoBanner'))+'</b><button class="btn small ghost" id="demoClear">'+esc(t('demoClear'))+'</button></div>':'')+body+'</main>'+
+  '<button class="fab" id="askFab">'+ICON.chat+'<span>'+esc(t('ask'))+'</span></button>'+
   '<nav class="tabs"><div class="in">'+tabs.map(x=>'<button data-go="'+x[0]+'" class="'+(active===x[0]?'on':'')+'">'+ICON[x[1]]+'<span>'+esc(t(x[0]))+'</span></button>').join('')+'</div></nav>';
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash='#/'+b.dataset.go;});
   $('#langBtn').onclick=()=>{localStorage.setItem(LANG_KEY,lang()==='ar'?'en':'ar');render();};
   $('#setBtn').onclick=settingsSheet;
   const dc=$('#demoClear'); if(dc) dc.onclick=clearDemo;
+  const fab=$('#askFab'); if(fab) fab.onclick=aiSheet;
 }
 function emptyBox(title,sub){return '<div class="empty"><strong>'+esc(title)+'</strong>'+esc(sub)+'</div>';}
 function apptRow(a,withDate){
@@ -444,6 +463,7 @@ function settingsSheet(){
       '<label class="btn small ghost" style="cursor:pointer">'+esc(t('uploadLogo'))+'<input id="c_logo" type="file" accept="image/*" style="display:none"></label>'+
       (c.logo?'<button class="btn small danger" id="c_logoDel">'+esc(t('removeLogo'))+'</button>':'')+
     '</div></div>'+
+    settingsExtras()+
     '<div class="sec-title"><h2 style="font-size:16px">'+esc(t('demo'))+'</h2></div>'+
     '<div class="muted" style="margin-bottom:8px">'+esc(t('demoBanner'))+'</div>'+
     '<div class="chips" style="margin-bottom:14px"><button id="demoOn">'+esc(t('demoOn'))+'</button>'+(db.demo?'<button id="demoOff">'+esc(t('demoOff'))+'</button>':'')+'</div>'+
@@ -457,9 +477,11 @@ function settingsSheet(){
         db.clinic.name=d.querySelector('#c_name').value.trim();
         db.clinic.phone=d.querySelector('#c_phone').value.trim();
         db.clinic.address=d.querySelector('#c_addr').value.trim();
+        saveExtras(d);
         save();closeSheet();render();
       };
       d.querySelector('#lock').onclick=()=>{sessionStorage.removeItem('cl_session');closeSheet();render();};
+      wireExtras(d);
       const fl=d.querySelector('#c_logo');
       fl.onchange=()=>{const f=fl.files&&fl.files[0];if(!f)return;if(!/^image\//.test(f.type)){alert(t('fileNotImage'));return;}
         const r=new FileReader();
@@ -531,6 +553,126 @@ function render(){
 }
 window.addEventListener('hashchange',render);
 render();
+const AI_URL='';
+const chatState={msgs:[],busy:false};
+function clinicHours(){return db.clinic.hours||{open:'10:00',close:'21:00',off:''};}
+function clinicServices(){return db.clinic.services||[];}
+function freeSlots(){
+  const h=clinicHours(), off=String(h.off||'').split(',').map(s=>s.trim()).filter(Boolean);
+  const out=[]; const base=parseDay(todayStr());
+  for(let i=0;i<7;i++){
+    const d=new Date(base.getTime()+i*86400000), ds=ymd(d);
+    const wd=String(d.getDay());
+    if(off.includes(ds)||off.includes(wd))continue;
+    const times=[]; const [oh,om]=String(h.open||'10:00').split(':').map(Number); const [ch,cm]=String(h.close||'21:00').split(':').map(Number);
+    let cur=oh*60+om; const end=ch*60+cm;
+    while(cur+30<=end){times.push(pad(Math.floor(cur/60))+':'+pad(cur%60));cur+=30;}
+    const taken=db.appointments.filter(a=>String(a.at).slice(0,10)===ds&&a.status!=='st_cancel').map(a=>String(a.at).slice(11,16));
+    const now=new Date(); const isToday=i===0;
+    const free=times.filter(x=>!taken.includes(x)&&(!isToday||x>(pad(now.getHours())+':'+pad(now.getMinutes()))));
+    if(free.length)out.push({date:ds,times:free});
+  }
+  return out;
+}
+function aiPayload(text){
+  const h=clinicHours();
+  return {message:text,clinic:{name:clinicName(),phone:db.clinic.phone||'',address:db.clinic.address||'',hours:h,services:clinicServices()},
+    free_slots:freeSlots(),today:todayStr(),history:chatState.msgs.slice(-6).map(m=>({role:m.role==='me'?'user':'model',text:m.text}))};
+}
+function chatHTML(){
+  const msgs=chatState.msgs.map(m=>'<div class="msg '+m.role+'">'+esc(m.text)+'</div>').join('');
+  return '<div class="chat" id="chatList">'+msgs+(chatState.busy?'<div class="typing">'+esc(t('thinking'))+'</div>':'')+'</div>'+
+   '<div class="chatbar"><textarea id="chatIn" placeholder="'+esc(t('typeHere'))+'"></textarea><button id="chatSend" '+(chatState.busy?'disabled':'')+'>➤</button></div>'+
+   '<div class="muted" style="margin-top:8px;font-size:11.5px">'+esc(t('aiNote'))+'</div>';
+}
+function aiSheet(){
+  openSheet(t('askTitle'),chatHTML(),d=>{
+    const list=d.querySelector('#chatList'); if(list)list.scrollTop=list.scrollHeight;
+    const inp=d.querySelector('#chatIn'), btn=d.querySelector('#chatSend');
+    const paint=()=>{const sc=$('#sheet'); if(!sc)return; const inEl=sc.querySelector('.sheet-in'); const keep=inEl.scrollTop; inEl.innerHTML='<h2>'+esc(t('askTitle'))+'</h2>'+chatHTML(); wire(); inEl.scrollTop=keep;};
+    const wire=()=>{
+      const sc=$('#sheet'); if(!sc)return;
+      const i2=sc.querySelector('#chatIn'), b2=sc.querySelector('#chatSend');
+      const send=()=>{const v=i2.value.trim(); if(!v||chatState.busy)return; i2.value=''; askAI(v);};
+      b2.onclick=send;
+      i2.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}};
+      const cl=sc.querySelector('#callBtn'); if(cl)cl.onclick=()=>{location.href='tel:'+(db.clinic.phone||'');};
+    };
+    if(!chatState.msgs.length){chatState.msgs.push({role:'ai',text:t('aiIntro')});paint();}
+    else wire();
+    if(inp)inp.focus();
+  });
+}
+function askAI(text){
+  chatState.msgs.push({role:'me',text});
+  if(!AI_URL){
+    chatState.msgs.push({role:'sys',text:t('aiOff')+(db.clinic.phone?('\n'+t('callClinic')+': '+db.clinic.phone):'')});
+    repaintChat(); return;
+  }
+  chatState.busy=true; repaintChat();
+  fetch(AI_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(aiPayload(text))})
+    .then(r=>r.ok?r.json():Promise.reject(new Error('http '+r.status)))
+    .then(data=>{
+      chatState.busy=false;
+      const reply=(data&&data.reply)?String(data.reply):t('aiErr');
+      chatState.msgs.push({role:'ai',text:reply});
+      if(data&&data.booking){applyBooking(data.booking);}
+      repaintChat();
+    })
+    .catch(()=>{chatState.busy=false;chatState.msgs.push({role:'sys',text:t('aiErr')+(db.clinic.phone?('\n'+t('callClinic')+': '+db.clinic.phone):'')});repaintChat();});
+}
+function applyBooking(b){
+  const date=String(b.date||'').slice(0,10), time=String(b.time||'').slice(0,5);
+  const ok=freeSlots().some(s=>s.date===date&&s.times.includes(time));
+  if(!ok){chatState.msgs.push({role:'sys',text:t('bookFail')});return;}
+  const nm=String(b.name||'').trim();
+  let p=db.patients.find(x=>(x.name||'').trim()===nm);
+  if(!p&&nm){p={id:uid(),name:nm,phone:String(b.phone||''),age:'',notes:'',created_at:new Date().toISOString()};db.patients.push(p);}
+  if(!p){chatState.msgs.push({role:'sys',text:t('bookFail')});return;}
+  db.appointments.push({id:uid(),patient_id:p.id,at:date+'T'+time,reason:String(b.reason||t('visit')),status:'st_wait',created_at:new Date().toISOString(),via:'ai'});
+  save();
+  chatState.msgs.push({role:'sys',text:t('booked')+': '+fmtDate(date)+' · '+fmtTime(date+'T'+time)+' · '+nm});
+}
+function repaintChat(){
+  const sc=$('#sheet'); if(!sc)return;
+  const inEl=sc.querySelector('.sheet-in'); if(!inEl)return;
+  inEl.innerHTML='<h2>'+esc(t('askTitle'))+'</h2>'+chatHTML();
+  const i2=inEl.querySelector('#chatIn'), b2=inEl.querySelector('#chatSend');
+  if(b2)b2.onclick=()=>{const v=i2.value.trim(); if(!v||chatState.busy)return; i2.value=''; askAI(v);};
+  if(i2){i2.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();const v=i2.value.trim();if(v&&!chatState.busy){i2.value='';askAI(v);}}};i2.focus();}
+  const cl=inEl.querySelector('#callBtn'); if(cl)cl.onclick=()=>{location.href='tel:'+(db.clinic.phone||'');};
+  const list=inEl.querySelector('#chatList'); if(list)list.scrollTop=list.scrollHeight;
+  inEl.scrollTop=inEl.scrollHeight;
+}
+function settingsExtras(){
+  const h=clinicHours(), sv=clinicServices();
+  return '<div class="sec-title"><h2 style="font-size:16px">'+esc(t('hours'))+'</h2></div>'+
+   '<div class="row" style="gap:8px"><label class="field" style="flex:1"><span>'+esc(t('openTime'))+'</span><input id="h_open" type="time" value="'+esc(h.open||'10:00')+'"></label>'+
+   '<label class="field" style="flex:1"><span>'+esc(t('closeTime'))+'</span><input id="h_close" type="time" value="'+esc(h.close||'21:00')+'"></label></div>'+
+   '<label class="field"><span>'+esc(t('daysOff'))+'</span><input id="h_off" value="'+esc(h.off||'')+'" placeholder="5, 2026-12-25"></label>'+
+   '<div class="sec-title"><h2 style="font-size:16px">'+esc(t('services'))+'</h2></div>'+
+   '<div id="svcList">'+sv.map((s,i)=>'<div class="svc"><input data-sn value="'+esc(s.name||'')+'"><input data-sp inputmode="decimal" value="'+esc(s.price||'')+'"><button data-sd="'+i+'">✕</button></div>').join('')+'</div>'+
+   '<button class="btn small ghost" id="svcAdd" style="margin-bottom:14px">+ '+esc(t('addSvc'))+'</button>';
+}
+function wireExtras(d){
+  const add=d.querySelector('#svcAdd');
+  if(add)add.onclick=()=>{const list=d.querySelector('#svcList');const div=document.createElement('div');div.className='svc';
+    div.innerHTML='<input data-sn placeholder="'+esc(t('svcName'))+'"><input data-sp inputmode="decimal" placeholder="'+esc(t('svcPrice'))+'"><button data-sd>✕</button>';
+    list.appendChild(div);div.querySelector('[data-sd]').onclick=()=>div.remove();};
+  d.querySelectorAll('[data-sd]').forEach(b=>b.onclick=()=>b.parentElement.remove());
+}
+function saveExtras(d){
+  const open=(d.querySelector('#h_open')||{}).value||'10:00';
+  const close=(d.querySelector('#h_close')||{}).value||'21:00';
+  const off=(d.querySelector('#h_off')||{}).value||'';
+  db.clinic.hours={open,close,off};
+  const sv=[];
+  d.querySelectorAll('#svcList .svc').forEach(r=>{
+    const n=r.querySelector('[data-sn]').value.trim(), p=r.querySelector('[data-sp]').value.trim();
+    if(n)sv.push({name:n,price:Number(p||0)});
+  });
+  db.clinic.services=sv;
+}
 </script>
 </body>
 </html>
